@@ -5,6 +5,12 @@ function TransactionList({ transactions, onDelete }) {
   const [filterType, setFilterType] = useState("all");
   const [filterCategory, setFilterCategory] = useState("all");
 
+  const handleDelete = (t) => {
+    if (window.confirm(`Delete "${t.description}"?`)) {
+      onDelete(t.id);
+    }
+  };
+
   let filteredTransactions = transactions;
   if (filterType !== "all") {
     filteredTransactions = filteredTransactions.filter(t => t.type === filterType);
@@ -50,7 +56,7 @@ function TransactionList({ transactions, onDelete }) {
                 {t.type === "income" ? "+" : "-"}${t.amount}
               </td>
               <td>
-                <button className="delete-btn" onClick={() => onDelete(t.id)}>
+                <button className="delete-btn" onClick={() => handleDelete(t)}>
                   Delete
                 </button>
               </td>
