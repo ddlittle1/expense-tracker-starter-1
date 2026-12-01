@@ -7,7 +7,7 @@ const nfUSD = new Intl.NumberFormat("en-US", {
 });
 
 function formatDate(iso) {
-  const [y, m, d] = iso.split("-").map(Number);
+  const [, m, d] = iso.split("-").map(Number);
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   return `${months[m - 1]} ${d}`;
 }
