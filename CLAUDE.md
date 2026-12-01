@@ -20,7 +20,7 @@ Components (all under `src/`):
 - **`App.jsx`** — owns the `transactions` state (seeded with a hardcoded array) plus `addTransaction` and `deleteTransaction(id)` setters. Composes the three children and passes data down.
 - **`Summary.jsx`** — receives `transactions` as a prop; derives `totalIncome`, `totalExpenses`, and `balance` internally and renders the three summary cards.
 - **`TransactionForm.jsx`** — owns its own form-input state (`description`, `amount`, `type`, `category`); calls `onAdd(transaction)` with a fully-built transaction (including `id`, `date`, and `Number(amount)` coercion).
-- **`TransactionList.jsx`** — receives `transactions` and `onDelete`; owns its own filter state (`filterType`, `filterCategory`) and renders the filter controls, table, and a per-row Delete button that calls `onDelete(t.id)`.
+- **`TransactionList.jsx`** — receives `transactions` and `onDelete`; owns its own filter state (`filterType`, `filterCategory`) and renders the filter controls, table, and a per-row Delete button. The button goes through a local `handleDelete` that calls `window.confirm` before invoking `onDelete(t.id)` — the confirmation is a UI concern deliberately kept out of `App`'s `deleteTransaction`, so the setter stays a pure state mutation.
 - **`constants.js`** — shared `categories` array, consumed by both `TransactionForm` and `TransactionList`.
 
 Data flow: `App` owns the list; each child owns the local UI state it needs. Mutations flow up via `onAdd` / `onDelete`; the updated list flows back down as a prop, so `Summary` totals and `TransactionList` filtering stay in sync automatically.
