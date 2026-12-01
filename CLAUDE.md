@@ -13,13 +13,17 @@ No test framework is configured.
 
 ## Architecture
 
-Single-page React 19 app scaffolded with Vite. The entire application lives in **`src/App.jsx`** — one function component holding all state via `useState`:
+Single-page React 19 app scaffolded with Vite. No routing, no state management library, no persistence layer — the seeded `transactions` list lives in React state only.
 
-- `transactions` — seeded with a hardcoded array; new entries are appended in-memory only (no persistence, no backend)
-- Form-input state (`description`, `amount`, `type`, `category`) and filter state (`filterType`, `filterCategory`)
-- Derived values (`totalIncome`, `totalExpenses`, `balance`, `filteredTransactions`) are recomputed inline on each render
+Components (all under `src/`):
 
-There is no routing, no state management library, no component split, and no data layer. Any feature work likely starts by extracting pieces of `App.jsx` into separate components under `src/`.
+- **`App.jsx`** — owns the `transactions` state (seeded with a hardcoded array) and an `addTransaction` setter. Composes the three children and passes data down.
+- **`Summary.jsx`** — receives `transactions` as a prop; derives `totalIncome`, `totalExpenses`, and `balance` internally and renders the three summary cards.
+- **`TransactionForm.jsx`** — owns its own form-input state (`description`, `amount`, `type`, `category`); calls `onAdd(transaction)` with a fully-built transaction (including `id`, `date`, and `Number(amount)` coercion).
+- **`TransactionList.jsx`** — receives `transactions`; owns its own filter state (`filterType`, `filterCategory`) and renders the filter controls + table.
+- **`constants.js`** — shared `categories` array, consumed by both `TransactionForm` and `TransactionList`.
+
+Data flow: `App` owns the list; each child owns the local UI state it needs. New transactions flow up via `onAdd`; the updated list flows back down as a prop.
 
 ## Context: this is a course starter
 
