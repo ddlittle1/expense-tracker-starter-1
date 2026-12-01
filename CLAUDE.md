@@ -23,7 +23,7 @@ There is no routing, no state management library, no component split, and no dat
 
 ## Context: this is a course starter
 
-Per the README, this repo is the starter for a Claude Code course and **intentionally** ships with a bug, poor UI, and messy code that get fixed during the course. The known bug: `amount` is stored as the raw string from the `<input type="number">` and never coerced, so `totalIncome` / `totalExpenses` perform string concatenation in `reduce` instead of numeric addition. Don't assume problems like this are oversights to silently "clean up" — ask the user whether a finding is in-scope before fixing it.
+Per the README, this repo is the starter for a Claude Code course and **intentionally** ships with poor UI and messy code that get fixed during the course. The original string-amount bug (totals string-concatenated instead of summing) has been fixed — `amount` is now a number everywhere, with `handleSubmit` coercing the form input via `Number()`. Don't assume other rough edges are oversights to silently "clean up" — ask the user whether a finding is in-scope before fixing it.
 
 ## Lint config notes
 
