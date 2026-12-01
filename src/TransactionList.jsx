@@ -1,6 +1,5 @@
 import { useState } from 'react'
-
-const categories = ["food", "housing", "utilities", "transport", "entertainment", "salary", "other"];
+import { categories } from './constants'
 
 function TransactionList({ transactions }) {
   const [filterType, setFilterType] = useState("all");
