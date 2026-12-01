@@ -27,33 +27,62 @@ function TransactionForm({ onAdd }) {
   };
 
   return (
-    <div className="add-transaction">
-      <h2>Add Transaction</h2>
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          placeholder="Description"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-        />
-        <input
-          type="number"
-          placeholder="Amount"
-          value={amount}
-          onChange={(e) => setAmount(e.target.value)}
-        />
-        <select value={type} onChange={(e) => setType(e.target.value)}>
-          <option value="income">Income</option>
-          <option value="expense">Expense</option>
-        </select>
-        <select value={category} onChange={(e) => setCategory(e.target.value)}>
-          {categories.map(cat => (
-            <option key={cat} value={cat}>{cat}</option>
-          ))}
-        </select>
-        <button type="submit">Add</button>
+    <section className="card">
+      <h2 className="section-head">Add a transaction</h2>
+      <form className="entry-form" onSubmit={handleSubmit}>
+        <div className="entry-field entry-field--wide">
+          <label htmlFor="entry-desc">Description</label>
+          <input
+            id="entry-desc"
+            type="text"
+            placeholder="Coffee, rent, paycheck…"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+          />
+        </div>
+
+        <div className="entry-field entry-field--numeric">
+          <label htmlFor="entry-amount">Amount</label>
+          <input
+            id="entry-amount"
+            type="number"
+            step="0.01"
+            placeholder="0.00"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+          />
+        </div>
+
+        <div className="entry-field">
+          <label htmlFor="entry-type">Type</label>
+          <select
+            id="entry-type"
+            value={type}
+            onChange={(e) => setType(e.target.value)}
+          >
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+        </div>
+
+        <div className="entry-field">
+          <label htmlFor="entry-cat">Category</label>
+          <select
+            id="entry-cat"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+          >
+            {categories.map((cat) => (
+              <option key={cat} value={cat}>{cat}</option>
+            ))}
+          </select>
+        </div>
+
+        <button type="submit" className="entry-submit">
+          Add transaction
+        </button>
       </form>
-    </div>
+    </section>
   );
 }
 
