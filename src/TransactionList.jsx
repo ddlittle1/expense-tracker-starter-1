@@ -102,6 +102,7 @@ function TransactionList({ transactions, onDelete, onClear }) {
                     </td>
                     <td className="col-actions">
                       <button
+                        type="button"
                         className="row-delete"
                         onClick={() => handleDelete(t)}
                         aria-label={`Delete ${t.description}`}

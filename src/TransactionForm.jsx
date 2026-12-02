@@ -9,12 +9,13 @@ function TransactionForm({ onAdd }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!description || !amount) return;
+    const numericAmount = Number(amount);
+    if (!description || !amount || !Number.isFinite(numericAmount) || numericAmount <= 0) return;
 
     onAdd({
       id: Date.now(),
       description,
-      amount: Number(amount),
+      amount: numericAmount,
       type,
       category,
       date: new Date().toISOString().split('T')[0],

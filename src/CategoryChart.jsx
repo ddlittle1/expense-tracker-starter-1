@@ -49,8 +49,13 @@ function CategoryChart({ transactions }) {
             const heightPx = max > 0 ? Math.max(3, (amount / max) * BAR_MAX_PX) : 3;
             const color = categoryColor[category] ?? categoryColor.other;
             return (
-              <div key={category} className="vbar-col" role="listitem">
-                <div className="vbar-value num">
+              <div
+                key={category}
+                className="vbar-col"
+                role="listitem"
+                aria-label={`${category}: ${nfUSDWhole.format(amount)}`}
+              >
+                <div className="vbar-value num" aria-hidden="true">
                   {nfUSDWhole.format(amount)}
                 </div>
                 <div
@@ -58,7 +63,7 @@ function CategoryChart({ transactions }) {
                   style={{ height: `${heightPx}px`, backgroundColor: color }}
                   aria-hidden="true"
                 />
-                <div className="vbar-label">{category}</div>
+                <div className="vbar-label" aria-hidden="true">{category}</div>
               </div>
             );
           })}
