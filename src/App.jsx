@@ -5,12 +5,35 @@ import CategoryChart from './CategoryChart'
 import TransactionForm from './TransactionForm'
 import TransactionList from './TransactionList'
 
+const SEED_TRANSACTIONS = [
+  { id: 1, description: "Salary", amount: 5000, type: "income", category: "salary", date: "2025-01-01" },
+  { id: 2, description: "Rent", amount: 1200, type: "expense", category: "housing", date: "2025-01-02" },
+  { id: 3, description: "Groceries", amount: 150, type: "expense", category: "food", date: "2025-01-03" },
+  { id: 4, description: "Freelance Work", amount: 800, type: "expense", category: "salary", date: "2025-01-05" },
+  { id: 5, description: "Electric Bill", amount: 95, type: "expense", category: "utilities", date: "2025-01-06" },
+  { id: 6, description: "Dinner Out", amount: 65, type: "expense", category: "food", date: "2025-01-07" },
+  { id: 7, description: "Gas", amount: 45, type: "expense", category: "transport", date: "2025-01-08" },
+  { id: 8, description: "Netflix", amount: 15, type: "expense", category: "entertainment", date: "2025-01-10" },
+];
+
 function getInitialTheme() {
   if (typeof window === 'undefined') return 'light';
   const saved = window.localStorage.getItem('et-theme');
   if (saved === 'light' || saved === 'dark') return saved;
   if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) return 'dark';
   return 'light';
+}
+
+function getInitialTransactions() {
+  if (typeof window === 'undefined') return SEED_TRANSACTIONS;
+  try {
+    const saved = window.localStorage.getItem('et-transactions');
+    if (!saved) return SEED_TRANSACTIONS;
+    const parsed = JSON.parse(saved);
+    return Array.isArray(parsed) ? parsed : SEED_TRANSACTIONS;
+  } catch {
+    return SEED_TRANSACTIONS;
+  }
 }
 
 function ThemeToggle({ theme, onChange }) {
@@ -45,16 +68,11 @@ function App() {
     window.localStorage.setItem('et-theme', theme);
   }, [theme]);
 
-  const [transactions, setTransactions] = useState([
-    { id: 1, description: "Salary", amount: 5000, type: "income", category: "salary", date: "2025-01-01" },
-    { id: 2, description: "Rent", amount: 1200, type: "expense", category: "housing", date: "2025-01-02" },
-    { id: 3, description: "Groceries", amount: 150, type: "expense", category: "food", date: "2025-01-03" },
-    { id: 4, description: "Freelance Work", amount: 800, type: "expense", category: "salary", date: "2025-01-05" },
-    { id: 5, description: "Electric Bill", amount: 95, type: "expense", category: "utilities", date: "2025-01-06" },
-    { id: 6, description: "Dinner Out", amount: 65, type: "expense", category: "food", date: "2025-01-07" },
-    { id: 7, description: "Gas", amount: 45, type: "expense", category: "transport", date: "2025-01-08" },
-    { id: 8, description: "Netflix", amount: 15, type: "expense", category: "entertainment", date: "2025-01-10" },
-  ]);
+  const [transactions, setTransactions] = useState(getInitialTransactions);
+
+  useEffect(() => {
+    window.localStorage.setItem('et-transactions', JSON.stringify(transactions));
+  }, [transactions]);
 
   const addTransaction = (t) => setTransactions([...transactions, t]);
   const deleteTransaction = (id) =>

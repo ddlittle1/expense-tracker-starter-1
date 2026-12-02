@@ -13,12 +13,13 @@ No test framework is configured.
 
 ## Architecture
 
-Single-page React 19 app scaffolded with Vite. No routing, no state management library, no persistence layer — the seeded `transactions` list lives in React state only.
+Single-page React 19 app scaffolded with Vite. No routing, no state management library. Transactions and theme preference persist to `localStorage` (keys `et-transactions`, `et-theme`); on first load `App` falls back to a hardcoded seed list and the system `prefers-color-scheme`.
 
 Components (all under `src/`):
 
-- **`App.jsx`** — owns the `transactions` state (seeded with a hardcoded array) plus `addTransaction` and `deleteTransaction(id)` setters. Composes the three children and passes data down.
-- **`Summary.jsx`** — receives `transactions` as a prop; derives `totalIncome`, `totalExpenses`, and `balance` internally and renders the three summary cards.
+- **`App.jsx`** — owns the `transactions` and `theme` state. Lazy initializers read from `localStorage` (parse errors / non-array payloads fall back to `SEED_TRANSACTIONS`). Separate `useEffect`s mirror each piece of state back to `localStorage` and set `document.documentElement.dataset.theme` for CSS. Composes the four children and passes data down. Also defines an inline `ThemeToggle` button (sun/moon SVG) that lives in the mast.
+- **`Summary.jsx`** — receives `transactions`; derives income/expenses/balance and renders three stat cards (`stat--in`, `stat--out`, `stat--primary`) with colored top-strip tabs.
+- **`CategoryChart.jsx`** — receives `transactions`, groups expenses by category, renders a vertical bar chart. Each bar gets a per-category color from a local `categoryColor` map; heights are pixel values (max 200px) scaled from the largest category so percent-height-in-flex issues don't apply.
 - **`TransactionForm.jsx`** — owns its own form-input state (`description`, `amount`, `type`, `category`); calls `onAdd(transaction)` with a fully-built transaction (including `id`, `date`, and `Number(amount)` coercion).
 - **`TransactionList.jsx`** — receives `transactions` and `onDelete`; owns its own filter state (`filterType`, `filterCategory`) and renders the filter controls, table, and a per-row Delete button. The button goes through a local `handleDelete` that calls `window.confirm` before invoking `onDelete(t.id)` — the confirmation is a UI concern deliberately kept out of `App`'s `deleteTransaction`, so the setter stays a pure state mutation.
 - **`constants.js`** — shared `categories` array, consumed by both `TransactionForm` and `TransactionList`.
