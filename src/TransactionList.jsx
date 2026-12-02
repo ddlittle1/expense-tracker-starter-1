@@ -70,7 +70,11 @@ function TransactionList({ transactions, onDelete, onClear }) {
       </div>
 
       {displayed.length === 0 ? (
-        <p className="empty">No transactions match those filters.</p>
+        <p className="empty">
+          {transactions.length === 0
+            ? "No transactions yet. Add one above to get started."
+            : "No transactions match those filters."}
+        </p>
       ) : (
         <div className="entries-wrap">
           <table className="entries">
