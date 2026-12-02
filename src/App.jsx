@@ -77,6 +77,7 @@ function App() {
   const addTransaction = (t) => setTransactions([...transactions, t]);
   const deleteTransaction = (id) =>
     setTransactions(transactions.filter((t) => t.id !== id));
+  const clearTransactions = () => setTransactions([]);
 
   return (
     <div className="page">
@@ -92,7 +93,11 @@ function App() {
         <Summary transactions={transactions} />
         <CategoryChart transactions={transactions} />
         <TransactionForm onAdd={addTransaction} />
-        <TransactionList transactions={transactions} onDelete={deleteTransaction} />
+        <TransactionList
+          transactions={transactions}
+          onDelete={deleteTransaction}
+          onClear={clearTransactions}
+        />
       </main>
     </div>
   );

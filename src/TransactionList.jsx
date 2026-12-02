@@ -12,13 +12,20 @@ function formatDate(iso) {
   return `${months[m - 1]} ${d}`;
 }
 
-function TransactionList({ transactions, onDelete }) {
+function TransactionList({ transactions, onDelete, onClear }) {
   const [filterType, setFilterType] = useState("all");
   const [filterCategory, setFilterCategory] = useState("all");
 
   const handleDelete = (t) => {
     if (window.confirm(`Delete "${t.description}"?`)) {
       onDelete(t.id);
+    }
+  };
+
+  const handleClear = () => {
+    const n = transactions.length;
+    if (window.confirm(`Delete all ${n} transaction${n === 1 ? '' : 's'}?`)) {
+      onClear();
     }
   };
 
@@ -34,24 +41,31 @@ function TransactionList({ transactions, onDelete }) {
     <section className="card">
       <div className="list-head">
         <h2 className="section-head">Transactions</h2>
-        <div className="filters">
-          <label className="filter-field">
-            <span>Type</span>
-            <select value={filterType} onChange={(e) => setFilterType(e.target.value)}>
-              <option value="all">All</option>
-              <option value="income">Income</option>
-              <option value="expense">Expense</option>
-            </select>
-          </label>
-          <label className="filter-field">
-            <span>Category</span>
-            <select value={filterCategory} onChange={(e) => setFilterCategory(e.target.value)}>
-              <option value="all">All</option>
-              {categories.map((cat) => (
-                <option key={cat} value={cat}>{cat}</option>
-              ))}
-            </select>
-          </label>
+        <div className="list-actions">
+          <div className="filters">
+            <label className="filter-field">
+              <span>Type</span>
+              <select value={filterType} onChange={(e) => setFilterType(e.target.value)}>
+                <option value="all">All</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+            </label>
+            <label className="filter-field">
+              <span>Category</span>
+              <select value={filterCategory} onChange={(e) => setFilterCategory(e.target.value)}>
+                <option value="all">All</option>
+                {categories.map((cat) => (
+                  <option key={cat} value={cat}>{cat}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+          {transactions.length > 0 && (
+            <button type="button" className="list-clear" onClick={handleClear}>
+              Clear all
+            </button>
+          )}
         </div>
       </div>
 

@@ -319,9 +319,36 @@
   margin-bottom: 0;
 }
 
+.list-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
 .filters {
   display: flex;
   gap: 12px;
+}
+
+.list-clear {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-dim);
+  padding: 5px 10px;
+  border-radius: 6px;
+  letter-spacing: 0.01em;
+  transition: color 120ms ease, background 120ms ease;
+}
+
+.list-clear:hover {
+  color: var(--red);
+  background: var(--rule);
+}
+
+.list-clear:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
 }
 
 .filter-field {
